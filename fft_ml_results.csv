@@ -1,0 +1,4 @@
+timestamp,seed,model,cv_folds,cv_accuracy_mean,cv_accuracy_std,test_accuracy,test_precision_macro,test_recall_macro,test_f1_macro,fit_time_sec,best_params
+2026-11-30 15:22:17,0,RF,5,0.943333,0.023516,0.929648,0.943462,0.93,0.928179,57.01,"{""max_depth"": null, ""min_samples_leaf"": 1, ""min_samples_split"": 10, ""n_estimators"": 100}"
+2026-11-30 15:22:25,0,KNN,5,0.637282,0.032665,0.628141,0.70827,0.63,0.606085,8.56,"{""n_neighbors"": 3, ""p"": 2, ""weights"": ""distance""}"
+2026-11-30 15:22:35,0,SVM,5,0.989929,0.010963,1.0,1.0,1.0,1.0,9.94,"{""C"": 0.1, ""kernel"": ""linear""}"
