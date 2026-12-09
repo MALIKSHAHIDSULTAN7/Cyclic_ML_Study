@@ -10,7 +10,7 @@ mkdir -p logs
 
 for SEED in "${SEEDS[@]}"; do
     echo "===== Running seed ${SEED} ====="
-    python ./ML/ml_fft.py \
+    python -u ./ML/ml_fft.py \
         --seed "${SEED}" \
         --data "${DATA}" \
         --out "${OUT}" \

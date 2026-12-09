@@ -55,10 +55,10 @@ def parse_args():
 def build_models(seed):
     
     return {
-        "RF": RandomForestClassifier(random_state=seed, n_jobs=1),
+        "RF": RandomForestClassifier(random_state=seed, n_jobs=-1),
         "KNN": KNeighborsClassifier(),
         "SVM": SVC(random_state=seed),
-        "XGB": XGBClassifier(random_state=seed, n_jobs=1,
+        "XGB": XGBClassifier(random_state=seed, n_jobs=-1,
                              tree_method="hist", eval_metric="mlogloss",    
                              objective="multi:softprob",
                              num_class=20),
@@ -87,10 +87,10 @@ PARAM_GRIDS = {
          "clf__gamma": [1e-3, 1e-2, 1e-1, 1]},
     ],
     "XGB": {
-        "clf__learning_rate": [0.01, 0.05, 0.1],
-        "clf__n_estimators": [100, 200, 500],
-        "clf__max_depth": [3, 6, 10],
-        "clf__subsample": [0.6, 0.8, 1.0],
+        "clf__learning_rate": [0.001, 0.01, 0.1],
+        "clf__n_estimators": [50,100, 200],
+        "clf__max_depth": [None, 10, 20],
+        "clf__subsample": [0.1, 0.3, 0.5],
     },
     # 'svd' does not support shrinkage, so it gets its own grid
     "LDA": [
@@ -98,6 +98,8 @@ PARAM_GRIDS = {
         {"clf__solver": ["lsqr", "eigen"],
          "clf__shrinkage": [None, "auto", 0.1, 0.5, 0.9]},
     ],
+
+
 }
 
 
@@ -170,7 +172,7 @@ def main():
             n_jobs=args.n_jobs,
             refit=True,          # refit best params on the full training set
             error_score=np.nan,  # failed combos get NaN instead of crashing
-            verbose=1,
+            verbose=3,
         )
 
         t0 = time.time()
