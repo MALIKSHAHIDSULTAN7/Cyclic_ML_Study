@@ -1,5 +1,5 @@
 """
-Subject classification on FFT features.
+Subject classification on CYC features.
 
 For a given seed:
   1. Stratified 80/20 train/test split
