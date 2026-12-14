@@ -1,12 +1,12 @@
 # Cyclic_ML_Study
 
-Identifying a person from an ECG recording, comparing three representations of the same signals:
+Identifying a person from their ECG signal, comparing three representations of the same signals:
 
-- **Cyclic features**: 256 values per recording, the magnitude of `Ryxa`, indexed by lag (`Tau1`) from -546 to 474 in steps of 4
-- **FFT features**: 6,000 frequency bins per recording, 0 to just under 100 Hz
-- **Raw signal**: 12,000 samples per recording (60 s at 200 Hz)
+- **Cyclic features**: 256 values per signal, the magnitude of `Ryxa`, indexed by lag (`Tau1`) from -546 to 474 in steps of 4
+- **FFT features**: 6,000 frequency bins per signal, 0 to just under 100 Hz
+- **Raw signal**: 12,000 samples per signal (60 s at 200 Hz)
 
-The dataset has 993 recordings from 20 subjects (47 to 50 each). Every model is trained and tested on repeated random splits, one per seed.
+The dataset has 993 vectors from 20 subjects (47 to 50 each). Every model is trained and tested on repeated random splits, one per seed.
 
 ## Results
 
@@ -29,7 +29,7 @@ Test-set mean ± standard deviation over 30 seeds (0-29), in percent. Precision,
 | Raw | 1D-CNN | 99.98 ± 0.09 | 99.98 ± 0.08 | 99.98 ± 0.09 | 99.98 ± 0.09 |
 | Raw | WaveNet-style CNN | 98.89 ± 0.73 | 99.02 ± 0.64 | 98.90 ± 0.72 | 98.87 ± 0.76 |
 
-Splits are by recording, so each subject appears in both training and test sets. The scores measure recognition of known subjects, not generalization to new ones.
+The scores measure recognition of known subjects, not generalization to new ones.
 
 ## Setup
 
@@ -72,12 +72,12 @@ All model inputs are included in the repository root:
 
 If the LFS files were not downloaded, run `git lfs pull`.
 
-Each row is one recording. Besides the features, there are two metadata columns: `subject` and `file` in `CYC.csv`, and `Subject` and `Recording` in the other two. The subject is the label; the file name is dropped before training.
+Each row is 60s segment from one recording. Besides the features, there are two metadata columns: `subject` and `file` in `CYC.csv`, and `Subject` and `Recording` in the other two. The subject is the label; the file name is dropped before training.
 
 ### Rebuilding the inputs (optional)
 
 - `python get_ryxa_data.py` extracts the cyclic features from the `.mat` files in `red/`.
-- `python get_fft_ts_data.py` extracts the raw signals and their FFT amplitudes. It needs the original `ECG_timeseries` recordings, which are not included, and its hard-coded paths must be edited first.
+- `python get_fft_ts_data.py` extracts the raw signals and their FFT amplitudes. 
 
 Only recordings whose names start with `m` are used. Two with fewer than 12,000 samples are excluded (`short_records.csv`).
 
