@@ -10,24 +10,24 @@ The dataset has 993 recordings from 20 subjects (47 to 50 each). Every model is 
 
 ## Results
 
-Test-set mean ± standard deviation over seeds, in percent. Precision, recall and F1 are macro-averaged.
+Test-set mean ± standard deviation over 30 seeds (0-29), in percent. Precision, recall and F1 are macro-averaged.
 
-| Input | Model | Seeds | Accuracy | Precision | Recall | F1 |
-|---|---|---|---|---|---|---|
-| Cyclic | Random forest | 0-30 | 99.24 ± 0.56 | 99.31 ± 0.50 | 99.24 ± 0.56 | 99.22 ± 0.58 |
-| Cyclic | LDA | 0-30 | 98.74 ± 0.72 | 98.89 ± 0.59 | 98.74 ± 0.72 | 98.71 ± 0.74 |
-| Cyclic | XGBoost | 0-30 | 97.75 ± 0.87 | 97.95 ± 0.78 | 97.75 ± 0.87 | 97.73 ± 0.87 |
-| Cyclic | SVM | 0-30 | 96.61 ± 0.94 | 96.91 ± 0.87 | 96.63 ± 0.93 | 96.58 ± 0.96 |
-| Cyclic | MLP | 0-29 | 96.60 ± 1.32 | 96.97 ± 1.15 | 96.61 ± 1.31 | 96.58 ± 1.32 |
-| Cyclic | KNN | 0-30 | 94.52 ± 1.40 | 95.10 ± 1.23 | 94.55 ± 1.39 | 94.47 ± 1.44 |
-| FFT | LDA | 0-30 | 99.82 ± 0.33 | 99.85 ± 0.28 | 99.82 ± 0.33 | 99.82 ± 0.33 |
-| FFT | SVM | 0-30 | 99.64 ± 0.52 | 99.69 ± 0.45 | 99.65 ± 0.52 | 99.64 ± 0.53 |
-| FFT | MLP | 0-29 | 94.97 ± 2.46 | 95.81 ± 1.99 | 95.00 ± 2.45 | 94.95 ± 2.55 |
-| FFT | XGBoost | 0-30 | 94.57 ± 1.60 | 95.12 ± 1.42 | 94.59 ± 1.59 | 94.55 ± 1.58 |
-| FFT | Random forest | 0-30 | 94.10 ± 1.39 | 94.94 ± 1.19 | 94.13 ± 1.38 | 93.73 ± 1.55 |
-| FFT | KNN | 0-30 | 63.14 ± 3.39 | 71.37 ± 3.21 | 63.32 ± 3.37 | 60.97 ± 3.72 |
-| Raw | 1D-CNN | 0-29 | 99.98 ± 0.09 | 99.98 ± 0.08 | 99.98 ± 0.09 | 99.98 ± 0.09 |
-| Raw | WaveNet-style CNN | 0-29 | 98.89 ± 0.73 | 99.02 ± 0.64 | 98.90 ± 0.72 | 98.87 ± 0.76 |
+| Input | Model | Accuracy | Precision | Recall | F1 |
+|---|---|---|---|---|---|
+| Cyclic | Random forest | 99.23 ± 0.57 | 99.30 ± 0.51 | 99.23 ± 0.57 | 99.21 ± 0.59 |
+| Cyclic | LDA | 98.76 ± 0.72 | 98.91 ± 0.59 | 98.77 ± 0.72 | 98.73 ± 0.74 |
+| Cyclic | XGBoost | 97.72 ± 0.87 | 97.93 ± 0.79 | 97.72 ± 0.87 | 97.70 ± 0.88 |
+| Cyclic | SVM | 96.68 ± 0.86 | 96.97 ± 0.80 | 96.70 ± 0.86 | 96.65 ± 0.88 |
+| Cyclic | MLP | 96.60 ± 1.32 | 96.97 ± 1.15 | 96.61 ± 1.31 | 96.58 ± 1.32 |
+| Cyclic | KNN | 94.57 ± 1.39 | 95.15 ± 1.22 | 94.60 ± 1.39 | 94.53 ± 1.43 |
+| FFT | LDA | 99.82 ± 0.34 | 99.84 ± 0.29 | 99.82 ± 0.33 | 99.82 ± 0.34 |
+| FFT | SVM | 99.63 ± 0.53 | 99.68 ± 0.45 | 99.63 ± 0.52 | 99.63 ± 0.53 |
+| FFT | MLP | 94.97 ± 2.46 | 95.81 ± 1.99 | 95.00 ± 2.45 | 94.95 ± 2.55 |
+| FFT | XGBoost | 94.67 ± 1.51 | 95.22 ± 1.34 | 94.70 ± 1.51 | 94.66 ± 1.49 |
+| FFT | Random forest | 94.14 ± 1.39 | 94.98 ± 1.19 | 94.17 ± 1.39 | 93.75 ± 1.57 |
+| FFT | KNN | 62.98 ± 3.33 | 71.28 ± 3.22 | 63.17 ± 3.31 | 60.84 ± 3.71 |
+| Raw | 1D-CNN | 99.98 ± 0.09 | 99.98 ± 0.08 | 99.98 ± 0.09 | 99.98 ± 0.09 |
+| Raw | WaveNet-style CNN | 98.89 ± 0.73 | 99.02 ± 0.64 | 98.90 ± 0.72 | 98.87 ± 0.76 |
 
 Splits are by recording, so each subject appears in both training and test sets. The scores measure recognition of known subjects, not generalization to new ones.
 
@@ -46,7 +46,19 @@ conda activate ecg
 pip install -r requirements.txt
 ```
 
-The CNN and WaveNet runs used an NVIDIA GPU (PyTorch built for CUDA 12.6). They fall back to the CPU if no GPU is available, but run much more slowly.
+## Hardware
+
+All results were produced on one Linux server:
+
+| Component | Specification |
+|---|---|
+| CPU | 2 × Intel Xeon Gold 6130 (16 cores each, 32 cores total, 2.1 GHz base, 3.7 GHz max) |
+| Memory | 125 GiB RAM |
+| GPU | 2 × NVIDIA Tesla V100-PCIE, 32 GB each (driver 580.173.02) |
+
+- **Classical classifiers** (RF, KNN, SVM, XGBoost, LDA): CPU only, using all cores.
+- **MLP**: CPU only. The run scripts hide the GPUs.
+- **1D-CNN and WaveNet**: one V100 (GPU 0), with PyTorch built for CUDA 12.6. They fall back to the CPU if no GPU is available, but run much more slowly.
 
 ## Data
 
@@ -80,13 +92,13 @@ mv *_results.csv reference/
 
 Then run the experiments you need from the repository root:
 
-| Command | Experiment | Output | Recorded fit time, all seeds |
+| Command | Experiment | Output | Recorded fit time, 30 seeds |
 |---|---|---|---|
 | `bash run_cyc_ml.sh` | Cyclic, classical models | `cyc_ml_results.csv` | 1.8 h |
 | `bash run_mlp_cyc.sh` | Cyclic, MLP | `cyc_dnn_results.csv` | 0.6 h |
-| `bash run_fft_ml.sh` | FFT, classical models | `fft_ml_results.csv` | 78 h (71 h is XGBoost) |
+| `bash run_fft_ml.sh` | FFT, classical models | `fft_ml_results.csv` | 75 h (68 h is XGBoost) |
 | `bash run_mlp.sh` | FFT, MLP | `fft_dnn_results.csv` | 0.7 h |
-| `bash run_wavenet_cnn.sh` | Raw signal, 1D-CNN and WaveNet | `cnn_raw_results.csv`, `wavenet_raw_results.csv` | 4.1 h on a Tesla V100 |
+| `bash run_wavenet_cnn.sh` | Raw signal, 1D-CNN and WaveNet | `cnn_raw_results.csv`, `wavenet_raw_results.csv` | 4.1 h |
 
 Summarize whatever has finished:
 
